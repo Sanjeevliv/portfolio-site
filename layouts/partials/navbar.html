@@ -1,5 +1,5 @@
 {{/* Override Docsy's navbar to add theme toggle and interactive background */}}
-<nav class="td-navbar js-navbar-scroll navbar-expand navbar-dark flex-column flex-md-row td-navbar"
+<nav class="td-navbar js-navbar-scroll navbar-expand navbar-dark flex-column flex-md-row"
     aria-label="Main navigation">
     <div class="container-fluid flex-row d-flex justify-content-between align-items-center">
         {{/* Brand/logo */}}
@@ -24,9 +24,9 @@
                 <li class="nav-item d-flex align-items-center ms-3">
                     <button id="theme-toggle-nav" class="btn btn-link nav-link p-0" aria-label="Toggle theme"
                         title="Toggle dark/light mode"
-                        style="font-size: 1.5rem; text-decoration: none; border: none; background: none; cursor: pointer;">
-                        <span id="nav-icon-dark">🗿</span>
-                        <span id="nav-icon-light" style="display: none;">🤡</span>
+                        style="font-size: 1.1rem; line-height: 1; text-decoration: none; border: none; background: none; cursor: pointer;">
+                        <span id="nav-icon-dark"><i class="fas fa-sun" aria-hidden="true"></i></span>
+                        <span id="nav-icon-light" style="display: none;"><i class="fas fa-moon" aria-hidden="true"></i></span>
                     </button>
                 </li>
             </ul>

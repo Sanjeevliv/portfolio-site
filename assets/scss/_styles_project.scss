@@ -247,13 +247,13 @@ td {
    ============================================ */
 
 #theme-toggle-nav {
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 #theme-toggle-nav:hover {
-    transform: scale(1.2);
+    transform: scale(1.15);
 }
 
 /* ============================================
