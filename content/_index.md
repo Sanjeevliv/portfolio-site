@@ -32,7 +32,7 @@ linkTitle: "Home"
   <a class="btn btn-lg btn-info me-2 mb-2" href="https://linkedin.com/in/sanjeevliv" target="_blank" rel="noopener">
     LinkedIn <i class="fab fa-linkedin ms-1"></i>
   </a>
-  <a class="btn btn-lg btn-secondary me-2 mb-2" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjeevsethilive@gmail.com" target="_blank" rel="noopener">
+  <a class="btn btn-lg btn-secondary me-2 mb-2" href="mailto:sanjeevsethilive@gmail.com">
     Email <i class="fas fa-envelope ms-1"></i>
   </a>
 </div>
@@ -105,7 +105,7 @@ linkTitle: "Home"
 <div class="card p-4 border rounded-3 text-center mb-5" style="background-color: var(--bg-secondary); border-color: var(--border-color) !important;">
   <h3 class="h5 mb-3" style="color: var(--text-secondary);">Get in Touch</h3>
   <div class="d-flex justify-content-center flex-wrap gap-4">
-    <a class="text-decoration-none fs-5" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjeevsethilive@gmail.com" target="_blank" rel="noopener">
+    <a class="text-decoration-none fs-5" href="mailto:sanjeevsethilive@gmail.com">
       <i class="fas fa-envelope me-1"></i> Email
     </a>
     <a class="text-decoration-none fs-5" href="https://github.com/sanjeevliv" target="_blank" rel="noopener">
