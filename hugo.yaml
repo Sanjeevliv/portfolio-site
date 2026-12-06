@@ -52,9 +52,10 @@ menu:
     - name: Lab
       weight: 10
       url: /lab/
-    - name: Blogs
-      weight: 20
-      url: /blog/
+    # Hidden until blog posts are published
+    # - name: Blogs
+    #   weight: 20
+    #   url: /blog/
 
 # Enable taxonomies
 taxonomies:
