@@ -41,14 +41,27 @@
         const ICON_DARK_ID = 'nav-icon-dark';
         const ICON_LIGHT_ID = 'nav-icon-light';
 
+        function safeGetStoredTheme() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                return stored === 'dark' || stored === 'light' ? stored : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function safeSetStoredTheme(theme) {
+            try {
+                localStorage.setItem(STORAGE_KEY, theme);
+            } catch (_) {}
+        }
+
         function getPreferredTheme() {
             return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
 
         function getCurrentTheme() {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            if (stored === 'dark' || stored === 'light') return stored;
-            return document.documentElement.getAttribute('data-bs-theme') || getPreferredTheme();
+            return safeGetStoredTheme() || document.documentElement.getAttribute('data-bs-theme') || getPreferredTheme();
         }
 
         function updateIcons(theme) {
@@ -71,53 +84,42 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggle = document.getElementById(TOGGLE_ID);
-            const initialTheme = getCurrentTheme();
-
-            document.documentElement.setAttribute('data-bs-theme', initialTheme);
-            updateIcons(initialTheme);
-
-            if (toggle) {
-                toggle.addEventListener('click', function () {
-                    const current = getCurrentTheme();
-                    const next = current === 'dark' ? 'light' : 'dark';
-
-                    document.documentElement.setAttribute('data-bs-theme', next);
-                    localStorage.setItem(STORAGE_KEY, next);
-                    updateIcons(next);
-
-                    if (window.bgCanvas) {
-                        window.bgCanvas.accentColor = next === 'dark' ? '#4ef2d2' : '#2563eb';
-                    }
-                });
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            updateIcons(theme);
+            if (window.bgCanvas) {
+                window.bgCanvas.accentColor = theme === 'dark' ? '#4ef2d2' : '#2563eb';
             }
+        }
 
-            if (window.matchMedia) {
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-                    if (!localStorage.getItem(STORAGE_KEY)) {
-                        const next = getPreferredTheme();
-                        document.documentElement.setAttribute('data-bs-theme', next);
-                        updateIcons(next);
-                        if (window.bgCanvas) {
-                            window.bgCanvas.accentColor = next === 'dark' ? '#4ef2d2' : '#2563eb';
-                        }
-                    }
-                });
-            }
+        // Apply immediately before first paint to avoid dark/light flash and canvas color race.
+        applyTheme(getCurrentTheme());
 
-            window.addEventListener('storage', function (event) {
-                if (event.key === STORAGE_KEY) {
-                    const next = event.newValue === 'dark' || event.newValue === 'light'
-                        ? event.newValue
-                        : getPreferredTheme();
-                    document.documentElement.setAttribute('data-bs-theme', next);
-                    updateIcons(next);
-                    if (window.bgCanvas) {
-                        window.bgCanvas.accentColor = next === 'dark' ? '#4ef2d2' : '#2563eb';
-                    }
+        const toggle = document.getElementById(TOGGLE_ID);
+        if (toggle) {
+            toggle.addEventListener('click', function () {
+                const current = document.documentElement.getAttribute('data-bs-theme') || getCurrentTheme();
+                const next = current === 'dark' ? 'light' : 'dark';
+                safeSetStoredTheme(next);
+                applyTheme(next);
+            });
+        }
+
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                if (!safeGetStoredTheme()) {
+                    applyTheme(getPreferredTheme());
                 }
             });
+        }
+
+        window.addEventListener('storage', function (event) {
+            if (event.key === STORAGE_KEY) {
+                const next = event.newValue === 'dark' || event.newValue === 'light'
+                    ? event.newValue
+                    : getPreferredTheme();
+                applyTheme(next);
+            }
         });
     })();
 </script>

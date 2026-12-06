@@ -9,6 +9,7 @@
 /* Dark mode (default) */
 :root,
 [data-bs-theme="dark"] {
+    color-scheme: dark;
     /* Kubernetes Docs (Docsy) Inspired Dark Theme */
     /* Deep Blue-Gray Backgrounds */
     --bg-primary: #23272e;
@@ -53,6 +54,7 @@
 
 /* Light mode */
 [data-bs-theme="light"] {
+    color-scheme: light;
     --bg-primary: #ffffff;
     --bg-secondary: #f6f8fa;
     --bg-tertiary: #eaeef2;
@@ -61,7 +63,7 @@
     --text-muted: #6e7781;
     --link-color: #0969da;
     --border-color: #d0d7de;
-    --navbar-bg: #24292f;
+    --navbar-bg: #ffffff;
     --sidebar-bg: #f6f8fa;
     --card-bg: #ffffff;
     --code-bg: #f6f8fa;
@@ -85,6 +87,7 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: var(--bg-primary) !important;
 }
 
 body {
@@ -111,19 +114,39 @@ article {
     color: var(--text-primary) !important;
 }
 
-/* Navbar - keep dark in both modes for visibility */
-.td-navbar {
+/* Navbar - theme aware */
+.td-navbar,
+.td-navbar.navbar-bg-onscroll {
+    position: relative;
+    z-index: 32;
+    background: var(--navbar-bg) !important;
     background-color: var(--navbar-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-[data-bs-theme="light"] .td-navbar {
-    background-color: #24292f !important;
+[data-bs-theme="dark"] .td-navbar .nav-link,
+[data-bs-theme="dark"] .td-navbar .navbar-brand,
+[data-bs-theme="dark"] .td-navbar .navbar-brand__name {
+    color: #e6edf3 !important;
+}
+
+[data-bs-theme="light"] .td-navbar,
+[data-bs-theme="light"] .td-navbar.navbar-bg-onscroll {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--border-color);
 }
 
 [data-bs-theme="light"] .td-navbar .nav-link,
 [data-bs-theme="light"] .td-navbar .navbar-brand,
 [data-bs-theme="light"] .td-navbar .navbar-brand__name {
-    color: #ffffff !important;
+    color: #24292f !important;
+}
+
+[data-bs-theme="light"] .td-navbar .nav-link:hover,
+[data-bs-theme="light"] .td-navbar .navbar-brand:hover {
+    color: #0969da !important;
 }
 
 /* Links */
@@ -163,6 +186,11 @@ section[class*="blocks-"] {
 .td-cover-block--height-full {
     background-color: transparent !important;
     color: var(--text-primary) !important;
+}
+
+.td-cover-block.td-overlay--dark::after,
+.td-cover-block.td-overlay--light::after {
+    background-color: transparent !important;
 }
 
 /* Feature cards */
@@ -256,6 +284,14 @@ td {
     transform: scale(1.15);
 }
 
+#nav-icon-dark {
+    color: #fbbf24;
+}
+
+#nav-icon-light {
+    color: #24292f;
+}
+
 /* ============================================
    BLOG PAGE STYLES
    ============================================ */
@@ -293,7 +329,7 @@ footer,
 [data-bs-theme="light"] .td-navbar .bg-primary,
 [data-bs-theme="light"] .td-navbar .text-white {
     background-color: transparent !important;
-    color: #ffffff !important;
+    color: #24292f !important;
 }
 
 /* ============================================
@@ -596,7 +632,6 @@ div.code-toolbar>.toolbar>.toolbar-item>span {
 
 .td-cover-block .td-overlay__inner,
 .td-cover-block .container,
-.td-navbar,
 .resume-pill-btn,
 .btn,
 .card {
